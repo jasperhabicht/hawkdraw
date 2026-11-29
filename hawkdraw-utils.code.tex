@@ -14,22 +14,7 @@
 
 % v0.12.0 2026-11-26
 
-% =====
-
-% Fix for an issue caused by a missing backend function in the L3 kernel
-% This affects XeTeX if \DocumentMetadata is not used
-% This affects LaTeX -> dvips regardless of \DocumentMetadata
-
-% ===
-
-\sys_if_output_dvi:T {
-    \pdfpagewidth \paperwidth
-    \pdfpageheight \paperheight
-}
-
-% === 
-
-% Compatibility for XeTeX
+% === Compatibility for XeTeX
 
 \fp_const:Nn \c__hawkdraw_support_page_origin_fp {
     \sys_if_engine_xetex:TF {
