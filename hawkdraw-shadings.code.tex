@@ -84,7 +84,7 @@
 }
 
 \keys_define:nn { hawkdraw / path } {
-    shading                 .code:n         = {
+    shading                 .code:n          = {
         \int_gincr:N \g__hawkdraw_shading_id_int
         \tl_put_right:Nn \l_hawkdraw_path_preactions_tl {
             \dim_set:Nn \l__hawkdraw_shading_xoffset_dim {
@@ -154,24 +154,22 @@
             \bool_gset_false:N \g__hawkdraw_path_use_clip_bool
         }
     } ,
-    shading ~ colors        .clist_set:N    = \l_hawkdraw_shading_colors_clist ,
-    shading ~ rotate        .fp_set:N       = \l_hawkdraw_shading_rotate_fp ,
-    shading ~ rotate        .initial:n      = { 0.0 } ,
-    shading ~ offset        .fp_set:N       = \l_hawkdraw_shading_offset_fp ,
-    shading ~ offset        .initial:n      = { 0.0 } ,
-    shading ~ circular      .bool_set:N     = \l_hawkdraw_shading_circular_bool ,
-    shading ~ circular      .default:n      = { true } ,
-    shading ~ circular      .initial:n      = { false } ,
-    shading ~ angle ~ delta .fp_set:N       = \l_hawkdraw_shading_angle_delta_fp ,
-    shading ~ angle ~ delta .initial:n      = { 360 } ,
-    shading ~ type          .code:n         = {
-        \clist_set:Nn \l_hawkdraw_shading_path_use_clist {#1}
-    },
-    shading ~ type          .initial:n      = { fill } ,
+    shading ~ colors        .clist_set:N     = \l_hawkdraw_shading_colors_clist ,
+    shading ~ rotate        .fp_set:N        = \l_hawkdraw_shading_rotate_fp ,
+    shading ~ rotate        .initial:n       = { 0.0 } ,
+    shading ~ offset        .fp_set:N        = \l_hawkdraw_shading_offset_fp ,
+    shading ~ offset        .initial:n       = { 0.0 } ,
+    shading ~ circular      .bool_set:N      = \l_hawkdraw_shading_circular_bool ,
+    shading ~ circular      .default:n       = { true } ,
+    shading ~ circular      .initial:n       = { false } ,
+    shading ~ angle ~ delta .fp_set:N        = \l_hawkdraw_shading_angle_delta_fp ,
+    shading ~ angle ~ delta .initial:n       = { 360 } ,
+    shading ~ type          .clist_set:N     = \l_hawkdraw_shading_path_use_clist ,
+    shading ~ type          .initial:n       = { fill } ,
 }
 
 \keys_define:nn { hawkdraw / path / node } {
-    shading                 .code:n         = {
+    shading                 .code:n          = {
         \int_gincr:N \g__hawkdraw_shading_id_int
         \tl_put_right:Nn \l_hawkdraw_node_postactions_tl {
             \pdfxform_new:enn {

@@ -79,7 +79,7 @@
 }
 
 \keys_define:nn { hawkdraw / scope } {
-    opacity ~ group         .code:n         = {
+    opacity ~ group         .code:n          = {
         \int_gincr:N \g__hawkdraw_opacity_group_int
         \cs_set_protected:Npn \hawkdraw_scope_use:n ##1 {
             \hawkdraw_opacity_group_set_use:n {##1}
@@ -270,7 +270,7 @@
 }
 
 \keys_define:nn { hawkdraw / scope } {
-    soft ~ mask ~ use       .code:n         = {
+    soft ~ mask ~ use       .code:n          = {
         \cs_set_protected:Npn \hawkdraw_scope_use:n ##1 {
             \hawkdraw_softmask_use:nn {#1} {##1}
         }
@@ -369,7 +369,7 @@
 }
 
 \keys_define:nn { hawkdraw / scope } {
-    blend ~ mode            .code:n         = {
+    blend ~ mode            .code:n          = {
         \__hawkdraw_warning_unsupported:nn { Blend ~ mode } { XeTeX ~ (dvipdfmx) }
         \cs_set_protected:Npn \hawkdraw_scope_use:n ##1 {
             \hawkdraw_blendmode_set:nn {#1} {##1}

@@ -54,27 +54,32 @@
 \cs_generate_variant:Nn \__hawkdraw_pattern_node_append_postaction:nn { nV }
 
 \keys_define:nn { hawkdraw / path } {
-    pattern                 .code:n         = {
+    pattern                 .code:n          = {
         \__hawkdraw_pattern_path_append_postaction:nV {#1}
             \l_hawkdraw_pattern_keys_clist
-
     } ,
-    pattern ~ style ~ set   .clist_set:N    = \l_hawkdraw_pattern_keys_clist ,
-    pattern ~ style ~ add   .code:n         = {
-        \clist_put_right:Nn \l_hawkdraw_pattern_keys_clist {#1}
+    pattern                 .append_method:n = {
+        \__hawkdraw_pattern_path_append_postaction:nV {#1}
+            \l_hawkdraw_pattern_keys_clist
     } ,
-    pattern ~ tile ~ size   .fp_set:N       = \l_hawkdraw_pattern_tile_size_fp ,
-    pattern ~ tile ~ size   .initial:n      = { ( 10pt , 10pt ) } ,
-    pattern ~ tile ~ size   .groups:n       = { pattern / tile } ,
-    pattern ~ type          .code:n         = {
-        \clist_set:Nn \l_hawkdraw_pattern_path_use_clist {#1}
-    },
-    pattern ~ type          .initial:n      = { fill } ,
-    pattern ~ type          .groups:n       = { pattern / tile } ,
+    pattern ~ style ~ set   .clist_set:N     = \l_hawkdraw_pattern_keys_clist ,
+    pattern ~ style ~ add   .meta:n          = {
+        pattern ~ style ~ set += {#1}
+    } ,
+    pattern ~ tile ~ size   .fp_set:N        = \l_hawkdraw_pattern_tile_size_fp ,
+    pattern ~ tile ~ size   .initial:n       = { ( 10pt , 10pt ) } ,
+    pattern ~ tile ~ size   .groups:n        = { pattern / tile } ,
+    pattern ~ type          .clist_set:N     = \l_hawkdraw_pattern_path_use_clist ,
+    pattern ~ type          .initial:n       = { fill } ,
+    pattern ~ type          .groups:n        = { pattern / tile } ,
 }
 
 \keys_define:nn { hawkdraw / path / node } {
-    pattern                 .code:n         = {
+    pattern                 .code:n          = {
+        \__hawkdraw_pattern_node_append_postaction:nV {#1}
+            \l_hawkdraw_pattern_keys_clist
+    } ,
+    pattern                 .append_method:n = {
         \__hawkdraw_pattern_node_append_postaction:nV {#1}
             \l_hawkdraw_pattern_keys_clist
     } ,
