@@ -323,7 +323,7 @@
 \changes{v0.11.0}{2026/10/20}{\breaking Removing semicolon as terminal mark from the path syntax; changing syntax for points; fixing bug that prevents use of em units.}
 \changes{v0.11.1}{2026/11/10}{Fixing bug in cross-referencing nodes; preparing for next release.}
 \changes{v0.11.2}{2026/11/13}{Fixing bug in bounding box for tagging.}
-\changes{v0.12.0}{2026/11/26}{Adding option to detokenize node contents; improving Lua code; fixing bug in positioning of shadings with XeTeX.}
+\changes{v0.12.0}{2026/11/26}{Adding option to detokenize node contents; improving Lua code; fixing bug in positioning of shadings with XeTeX; providing support for \titlemacro{+=} syntax in options.}
 
 \begin{document}
 \vspace*{-1cm}
@@ -1866,7 +1866,7 @@ In order to create offset paths for Bézier curves, arcs and ellipses, the relev
 \end{macrodef}
 To simplify styling, custom options can be defined via the options \macro{style set} and \macro{style add}. Both options accept as value a key-value list consisting of one or multiple custom options whose relevant value consists of another key-value list describing the relevant style. It is possible to use \macro{#1} as placeholder for one argument. It is also possible to reference to an already define custom option in the definition of another custom option.
 
-The option \macro{style set} defines custom options and sets their values. The option \macro{style add} appends the relevant key-value list to the existing custom option as defined by \macro{style set}. Note that it is not checked whether a custom option already exists and its definition will be overwritten without a warning.
+The option \macro{style set} defines custom options and sets their values. The option \macro{style add} appends the relevant key-value list to the existing custom option as defined by \macro{style set}. Instead of \macro{style add}, it is also possible to append values to a list using \macro{style set} in combination with \macro{+=} instead of \macro{=}. Note that it is not checked whether a custom option already exists and its definition will be overwritten without a warning.
 
 \begin{codeexamplecolumns}
 \begin{hawkdraw}[
@@ -1927,7 +1927,7 @@ The options \macro{arrow start} and \macro{arrow end} set an arrow tip to the st
 \end{macrodef}
 Arrows can be styled by adding the relevant path options to the options \macro{arrow start style set} and \macro{arrow end style set}. The option \macro{arrow style set} sets the same style for start and end arrow tips.
 
-The options \macro{arrow start style add}, \macro{arrow end style add} and \macro{arrow style add} append the relevant styles to the existing styles. All options that are available for paths are also available for arrow tips.
+The options \macro{arrow start style add}, \macro{arrow end style add} and \macro{arrow style add} append the relevant styles to the existing styles. All options that are available for paths are also available for arrow tips. Instead of \macro{arrow style add} etc., it is also possible to append values to a list using \macro{arrow style set} in combination with \macro{+=} instead of \macro{=}.
 
 Note that these options set the style of the following arrow tips. If multiple arrow tips with different styles should be applied to the same path, the options need to be set before setting each arrow tip respectively.
 
@@ -2020,7 +2020,7 @@ The option \macro{pattern} fills the current path with a pattern. The key takes 
 !path/!|pattern style set|={<options>}
 !path/!|pattern style add|={<options>}
 \end{macrodef}
-Patterns can be styled by passing the relevant path options to the options \macro{pattern style set} and \macro{pattern style add}. The option \macro{pattern style set} sets the style for the pattern of the current path. The options \macro{pattern style add} appends the relevant styles to the existing styles. All options that are available for paths are also available for patterns.
+Patterns can be styled by passing the relevant path options to the options \macro{pattern style set} and \macro{pattern style add}. The option \macro{pattern style set} sets the style for the pattern of the current path. The options \macro{pattern style add} appends the relevant styles to the existing styles. All options that are available for paths are also available for patterns. Instead of \macro{pattern style add}, it is also possible to append values to a list using \macro{pattern style set} in combination with \macro{+=} instead of \macro{=}.
 
 Note that patterns in general inherit the style set to the original path. Therefore, if the option \macro{corner arc} is set to a non-zero value for the original path, the pattern will also be drawn with rounded corners. If this is not desired, the option \macro{corner arc} can be set to \qty{0}{\point} using the option \macro{pattern style set} or \macro{pattern style add}.
 
