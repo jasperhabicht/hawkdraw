@@ -814,12 +814,14 @@
 \cs_new:Npn \__hawkdraw_path_length_arc_aux:nnnnn #1#2#3#4#5 {
     +
     \hawkdraw_calculate_veclen:nn {
-        \__hawkdraw_point_part_arc:nnnnn
+        \__hawkdraw_point_part_arc:nnnnnn
             { ( #5 - 1 ) / \l_hawkdraw_path_utils_length_precision_int }
+            { 0pt , 0pt }
             {#1} {#2} {#3} {#4}
     } {
-        \__hawkdraw_point_part_arc:nnnnn
+        \__hawkdraw_point_part_arc:nnnnnn
             { #5 / \l_hawkdraw_path_utils_length_precision_int }
+            { 0pt , 0pt }
             {#1} {#2} {#3} {#4}
     }
 }
@@ -836,12 +838,14 @@
 \cs_new:Npn \__hawkdraw_path_length_arc_axes_aux:nnnnn #1#2#3#4#5 {
     +
     \hawkdraw_calculate_veclen:nn {
-        \__hawkdraw_point_part_arc_axes:nnnnn
+        \__hawkdraw_point_part_arc_axes:nnnnnn
             { ( #5 - 1 ) / \l_hawkdraw_path_utils_length_precision_int }
+            { 0pt , 0pt }
             {#1} {#2} {#3} {#4}
     } {
-        \__hawkdraw_point_part_arc_axes:nnnnn
+        \__hawkdraw_point_part_arc_axes:nnnnnn
             { #5 / \l_hawkdraw_path_utils_length_precision_int }
+            { 0pt , 0pt }
             {#1} {#2} {#3} {#4}
     }
 }
