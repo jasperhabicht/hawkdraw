@@ -988,7 +988,7 @@
 }
 
 \cs_new:Npn \__hawkdraw_point_parse_polar:w #1 > #2 \s__hawkdraw_stop {
-    \int_compare:nNnTF { \clist_count:n {#2} } > { \c_one_int } {
+    \int_compare:nNnTF { \clist_count:n {#1} } > { \c_one_int } {
         \draw_point_polar:nnn {
             \clist_item:nn {#1} { 1 }
         } {
