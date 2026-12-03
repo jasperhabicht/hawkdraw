@@ -517,7 +517,7 @@
 
 \cs_new_protected:Npn \hawkdraw_softpath_shorten_update_fn: {
     \bool_set_true:N \l__hawkdraw_softpath_shorten_start_bool
-    \fp_set:Nn \l_hawkdraw_softpath_shorten_point_last_fp { 0pt , 0pt }
+    \fp_set:Nn \l_hawkdraw_softpath_shorten_point_last_fp { \c_hawkdraw_point_zero_fp }
     \clist_map_inline:nn {
         moveto_op:nn , lineto_op:nn ,
         curveto_op:nnNnnNnn , arc_op:nnNnn , arc_axes_op:nnNnnNnn ,
@@ -1353,7 +1353,7 @@
 }
 
 \fp_new:N \l__hawkdraw_softpath_offset_corner_offset_fp
-\fp_set:Nn \l__hawkdraw_softpath_offset_corner_offset_fp { 0pt , 0pt }
+\fp_set:Nn \l__hawkdraw_softpath_offset_corner_offset_fp { \c_hawkdraw_point_zero_fp }
 
 \cs_new_protected:Npn \__hawkdraw_softpath_offset_get_slope_next:nnN #1#2#3 {
     \token_if_eq_meaning:NNTF #3 \s__hawkdraw_softpath_end {

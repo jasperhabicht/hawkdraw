@@ -35,7 +35,7 @@
             1in - \tex_the:D \tex_voffset:D
         )
     } {
-        ( 0pt , 0pt )
+        \c_hawkdraw_point_zero_fp
     }
 }
 
@@ -51,7 +51,7 @@
     \sys_if_engine_xetex:TF {
         ( \g__hawkraw_support_compat_correction_dim , 0pt )
     } {
-        ( 0pt , 0pt )
+        \c_hawkdraw_point_zero_fp
     }
 }
 
@@ -310,6 +310,10 @@
 % =====
 
 % Calculation of slopes and points on path segments
+
+% ===
+
+\fp_const:Nn \c_hawkdraw_point_zero_fp { ( 0pt , 0pt ) }
 
 % ===
 
@@ -816,12 +820,12 @@
     \hawkdraw_calculate_veclen:nn {
         \__hawkdraw_point_part_arc:nnnnnn
             { ( #5 - 1 ) / \l_hawkdraw_path_utils_length_precision_int }
-            { 0pt , 0pt }
+            { \c_hawkdraw_point_zero_fp }
             {#1} {#2} {#3} {#4}
     } {
         \__hawkdraw_point_part_arc:nnnnnn
             { #5 / \l_hawkdraw_path_utils_length_precision_int }
-            { 0pt , 0pt }
+            { \c_hawkdraw_point_zero_fp }
             {#1} {#2} {#3} {#4}
     }
 }
@@ -840,12 +844,12 @@
     \hawkdraw_calculate_veclen:nn {
         \__hawkdraw_point_part_arc_axes:nnnnnn
             { ( #5 - 1 ) / \l_hawkdraw_path_utils_length_precision_int }
-            { 0pt , 0pt }
+            { \c_hawkdraw_point_zero_fp }
             {#1} {#2} {#3} {#4}
     } {
         \__hawkdraw_point_part_arc_axes:nnnnnn
             { #5 / \l_hawkdraw_path_utils_length_precision_int }
-            { 0pt , 0pt }
+            { \c_hawkdraw_point_zero_fp }
             {#1} {#2} {#3} {#4}
     }
 }
@@ -900,7 +904,7 @@
 \cs_new_protected:Npn \hawkdraw_path_get_length: {
     \group_begin:
         \fp_zero:N \l_hawkdraw_path_length_fp
-        \fp_set:Nn \l_hawkdraw_softpath_point_last_fp { 0pt , 0pt }
+        \fp_set:Nn \l_hawkdraw_softpath_point_last_fp { \c_hawkdraw_point_zero_fp }
         \tl_build_get_intermediate:NN \g_hawkdraw_softpath_original_tl
             \l_hawkdraw_softpath_intermediate_tl
         \clist_map_inline:nn {

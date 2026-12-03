@@ -265,7 +265,7 @@
                 } {
                     \l_hawkdraw_point_at_part_fp
                 } {
-                    0pt , 0pt
+                    \c_hawkdraw_point_zero_fp
                 }
             }
             \fp_set:Nn \l_hawkdraw_point_slope_fp {
@@ -274,7 +274,7 @@
                 } {
                     \l_hawkdraw_point_at_part_fp
                 } {
-                    0
+                    \c_zero_fp
                 }
             }
         }
@@ -434,7 +434,7 @@
                     \l_hawkdraw_node_frame_tl
                     :nnnn
                 } {
-                    ( 0pt , 0pt )
+                    \c_hawkdraw_point_zero_fp
                 } {
                     0.5 \l__hawkdraw_node_width_dim
                 } {
@@ -504,7 +504,7 @@
 
 \cs_new:Npn \__hawkdraw_node_point_normalized:NN #1#2 {
     \fp_eval:n {
-        ( 0pt , 0pt )
+        \c_hawkdraw_point_zero_fp
         \clist_map_tokens:Nn #2 {
             \__hawkdraw_node_point_normalize_x:Nn #1
         }
@@ -661,7 +661,7 @@
 }
 
 \hawkdraw_node_create_frame:nnn { ellipse } {
-    \draw_path_ellipse:nnn { 0pt , 0pt } {
+    \draw_path_ellipse:nnn { \c_hawkdraw_point_zero_fp } {
         ( 0.5 * \l_hawkdraw_node_natural_width_dim , 0pt )
     } {
         ( 0pt , 0.5 * \l_hawkdraw_node_natural_height_dim )
@@ -673,7 +673,7 @@
 }
 
 \hawkdraw_node_create_frame:nnn { circle } {
-    \draw_path_circle:nn { 0pt , 0pt } {
+    \draw_path_circle:nn { \c_hawkdraw_point_zero_fp } {
         max(
             0.5 * \l_hawkdraw_node_natural_width_dim
         ,

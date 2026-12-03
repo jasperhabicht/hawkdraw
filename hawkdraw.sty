@@ -825,7 +825,7 @@
             } {
                 { \l_hawkdraw_point_at_part_fp }
             } {
-                0pt , 0pt
+                \c_hawkdraw_point_zero_fp
             }
         }
         \fp_set:Nn \l_hawkdraw_point_slope_fp {
@@ -834,7 +834,7 @@
             } {
                 { \l_hawkdraw_point_at_part_fp }
             } {
-                0
+                \c_zero_fp
             }
         }
     }
@@ -1049,14 +1049,14 @@
 \hook_new_pair:nn { hawkdraw / scope / begin } { hawkdraw / scope / end }
 
 \cs_new_protected:Npn \hawkdraw_path:n #1 {
-    \fp_set:Nn \l__hawkdraw_point_o_fp { ( 0pt , 0pt ) }
-    \fp_set:Nn \l__hawkdraw_point_a_fp { ( 0pt , 0pt ) }
-    \fp_set:Nn \l__hawkdraw_point_b_fp { ( 0pt , 0pt ) }
-    \fp_set:Nn \l__hawkdraw_point_c_fp { ( 0pt , 0pt ) }
-    \fp_gset:Nn \g_hawkdraw_path_point_first_fp { ( 0pt , 0pt ) }
-    \fp_gset:Nn \g_hawkdraw_path_point_last_fp { ( 0pt , 0pt ) }
-    \fp_gset:Nn \g_hawkdraw_path_slope_first_fp { nan }
-    \fp_gset:Nn \g_hawkdraw_path_slope_last_fp { nan }
+    \fp_set:Nn \l__hawkdraw_point_o_fp { \c_hawkdraw_point_zero_fp }
+    \fp_set:Nn \l__hawkdraw_point_a_fp { \c_hawkdraw_point_zero_fp }
+    \fp_set:Nn \l__hawkdraw_point_b_fp { \c_hawkdraw_point_zero_fp }
+    \fp_set:Nn \l__hawkdraw_point_c_fp { \c_hawkdraw_point_zero_fp }
+    \fp_gset:Nn \g_hawkdraw_path_point_first_fp { \c_hawkdraw_point_zero_fp }
+    \fp_gset:Nn \g_hawkdraw_path_point_last_fp { \c_hawkdraw_point_zero_fp }
+    \fp_gset:Nn \g_hawkdraw_path_slope_first_fp { \c_nan_fp }
+    \fp_gset:Nn \g_hawkdraw_path_slope_last_fp { \c_nan_fp }
     \fp_gzero:N \g_hawkdraw_path_length_fp
     \draw_scope_begin:
         \hawkdraw_font_restore:
@@ -1711,13 +1711,13 @@
         \path [ clip , ##1 ] {##2}
     }
     \DeclareDocumentCommand \node { O { } +m } {
-        \path { ( 0pt , 0pt ) node [ ##1 ] {##2} }
+        \path { ( \c_hawkdraw_point_zero_fp ) node [ ##1 ] {##2} }
     }
     \DeclareDocumentCommand \point { O { } +m } {
-        \path { ( 0pt , 0pt ) point [ ##1 ] {##2} }
+        \path { ( \c_hawkdraw_point_zero_fp ) point [ ##1 ] {##2} }
     }
     \DeclareDocumentCommand \map { O { } +m } {
-        \path { ( 0pt , 0pt ) map [ ##1 ] {##2} }
+        \path { ( \c_hawkdraw_point_zero_fp ) map [ ##1 ] {##2} }
     }
     \NewExpandableDocumentCommand \getpagewidth { } {
         \dim_use:N \l_hawkdraw_support_page_width_dim
