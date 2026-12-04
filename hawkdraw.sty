@@ -286,6 +286,10 @@
 
 % ===
 
+\fp_const:Nn \c_hawkdraw_point_zero_fp { ( 0pt , 0pt ) }
+
+% ===
+
 \clist_new:N \l__hawkdraw_keys_unprocessed_clist
 \flag_new:N \g__hawkdraw_point_page_warning_flag
 
@@ -1711,13 +1715,13 @@
         \path [ clip , ##1 ] {##2}
     }
     \DeclareDocumentCommand \node { O { } +m } {
-        \path { ( \c_hawkdraw_point_zero_fp ) node [ ##1 ] {##2} }
+        \path { ( 0pt , 0pt ) node [ ##1 ] {##2} }
     }
     \DeclareDocumentCommand \point { O { } +m } {
-        \path { ( \c_hawkdraw_point_zero_fp ) point [ ##1 ] {##2} }
+        \path { ( 0pt , 0pt ) point [ ##1 ] {##2} }
     }
     \DeclareDocumentCommand \map { O { } +m } {
-        \path { ( \c_hawkdraw_point_zero_fp ) map [ ##1 ] {##2} }
+        \path { ( 0pt , 0pt ) map [ ##1 ] {##2} }
     }
     \NewExpandableDocumentCommand \getpagewidth { } {
         \dim_use:N \l_hawkdraw_support_page_width_dim

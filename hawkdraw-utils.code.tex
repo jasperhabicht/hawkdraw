@@ -14,10 +14,13 @@
 
 % v0.12.0 2026-11-26
 
-% === 
+% =====
+
 % Fix for an issue caused by a missing backend function in the L3 kernel
 % This affects XeTeX if \DocumentMetadata is not used
 % This affects LaTeX -> dvips regardless of \DocumentMetadata
+
+% ===
 
 \sys_if_output_dvi:T {
     \pdfpagewidth \paperwidth
@@ -25,6 +28,7 @@
 }
 
 % === 
+
 % Compatibility for XeTeX
 
 \fp_const:Nn \c__hawkdraw_support_page_origin_fp {
@@ -61,7 +65,7 @@
     \lua_load_module:n { hawkdraw-utils }
 }
 
-% ===
+% =====
 
 \cs_new_protected:Npn \hawkdraw_set_parindent:n #1 {
     \dim_set:Nn \tex_parindent:D {#1}
@@ -310,10 +314,6 @@
 % =====
 
 % Calculation of slopes and points on path segments
-
-% ===
-
-\fp_const:Nn \c_hawkdraw_point_zero_fp { ( 0pt , 0pt ) }
 
 % ===
 
