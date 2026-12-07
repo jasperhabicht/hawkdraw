@@ -1,4 +1,6 @@
-![Version 0.12.1](https://img.shields.io/badge/version-0.12.1-blue)
+![Licence](https://img.shields.io/github/license/jasperhabicht/hawkdraw?color=blue)
+![Current Release](https://img.shields.io/github/v/release/jasperhabicht/hawkdraw?label=current+release&color=blue)
+![CTAN Version](https://img.shields.io/ctan/v/hawkdraw?label=ctan+version&color=blue)
 
 ![Victor, the drawing hawk](https://github.com/user-attachments/assets/ba80f7d5-f012-4fb2-9676-ee11cb614699)
 
