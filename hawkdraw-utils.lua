@@ -12,7 +12,7 @@
 --
 -- BOF
 
--- v0.12.0 2026-11-26
+-- v0.12.1 2026-12-08
 
 luatexbase.new_luacommand(
     '__hawkdraw_hex_to_stream_auxi:w',
