@@ -59,6 +59,10 @@
     { \fp_use:N \l__draw_matrix_d_fp }
 }
 
+\cs_new:Npn \hawkdraw_transform_shift: {
+    \draw_point:n { \l__draw_xshift_dim , \l__draw_yshift_dim }
+}
+
 % =====
 
 \cs_new_protected:Npn \hawkdraw_set_parindent:n #1 {
