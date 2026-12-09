@@ -52,6 +52,14 @@
 
 % =====
 
+\clist_map_inline:nn { a , b , c , d } {
+    \cs_new:cpn { hawkdraw_matrix_ #1 : } {
+        \fp_use:c { l__draw_matrix_ #1 _fp }
+    }
+}
+
+% =====
+
 \cs_new_protected:Npn \hawkdraw_set_parindent:n #1 {
     \dim_set:Nn \tex_parindent:D {#1}
 }
