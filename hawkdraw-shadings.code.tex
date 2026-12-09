@@ -71,6 +71,7 @@
 \dim_new:N \l__hawkdraw_shading_bb_ymin_o_dim
 \dim_new:N \l__hawkdraw_shading_bb_ymax_o_dim
 
+\fp_new:N \l__hawkdraw_shading_transform_shift_fp
 \tl_new:N \l__hawkdraw_shading_transform_matrix_tl
 
 \dim_new:N \l__hawkdraw_shading_xoffset_dim
@@ -96,6 +97,9 @@
                 \draw_path_ymin:
             }
             \group_begin:
+                \fp_set:Nn \l__hawkdraw_shading_transform_shift_fp {
+                    \draw_transform_shift: 
+                }
                 \tl_set:Ne \l__hawkdraw_shading_transform_matrix_tl {
                     \draw_transform_matrix: 
                 }
@@ -108,6 +112,9 @@
                             \tl_set_eq:NN \l__hawkdraw_path_options_tl \l__hawkdraw_shading_path_options_tl
                             \hawkdraw_path_set_options:
                             \tl_trim_spaces_apply:nN { \g_hawkdraw_softpath_original_tl } \__hawkdraw_path_process:o
+                            \draw_transform_shift_absolute:n {
+                                \l__hawkdraw_shading_transform_shift_fp
+                            }
                             \draw_transform_shift:n {
                                 (
                                     - \l__hawkdraw_shading_xoffset_dim
