@@ -715,9 +715,6 @@
     }
 }
 
-\dim_new:N \l_hawkdraw_support_page_width_dim
-\dim_new:N \l_hawkdraw_support_page_height_dim
-
 \hawkdraw_modules_load:n { utils , softpath , nodes , arrows , plots }
 
 \IfPDFManagementActiveTF {
@@ -1724,10 +1721,10 @@
         \path { ( 0pt , 0pt ) map [ ##1 ] {##2} }
     }
     \NewExpandableDocumentCommand \getpagewidth { } {
-        \dim_use:N \l_hawkdraw_support_page_width_dim
+        \hawkdraw_support_page_width:
     }
     \NewExpandableDocumentCommand \getpageheight { } {
-        \dim_use:N \l_hawkdraw_support_page_height_dim
+        \hawkdraw_support_page_height:
     }
     \NewExpandableDocumentCommand \getpointx { m } {
         \hawkdraw_tuple_use_i:n { \hawkdraw_point_parse:n {##1} }

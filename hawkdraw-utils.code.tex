@@ -90,9 +90,12 @@
     \cs_generate_variant:cn { hawkdraw_set_ #1 dir:n } { V }
 }
 
-\hook_gput_code:nnn { begindocument } { . } {
-    \dim_set:Nn \l_hawkdraw_support_page_width_dim { \tex_pagewidth:D }
-    \dim_set:Nn \l_hawkdraw_support_page_height_dim { \tex_pageheight:D }
+\cs_new:Npn \hawkdraw_support_page_width: {
+    \tex_the:D \tex_pagewidth:D
+}
+
+\cs_new:Npn \hawkdraw_support_page_height: {
+    \tex_the:D \tex_pageheight:D
 }
 
 % ===
