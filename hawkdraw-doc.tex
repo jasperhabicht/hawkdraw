@@ -325,7 +325,7 @@
 \changes{v0.11.2}{2026/11/13}{Fixing bug in bounding box for tagging.}
 \changes{v0.12.0}{2026/11/26}{Adding option to detokenize node contents; providing support for \titlemacro{+=} syntax in options;fixing bug in processing polar coordinates with two radii; fixing bug in measuring path length (arcs); fixing bug in positioning of shadings with XeTeX.}
 \changes{v0.12.1}{2026/12/08}{Updating code using new L3 kernel functions.}
-\changes{v0.12.2}{2026/12/09}{Fixing bug in positioning of shadings.}
+\changes{v0.12.2}{2026/12/09}{Fixing bug in positioning of transformed or shifted shadings.}
 
 \begin{document}
 \vspace*{-1cm}
@@ -1796,6 +1796,16 @@ The option \macro{slant} sets the slant for the path as a comma-separated list o
   }
 \end{hawkdraw}
 \end{codeexamplecolumns}
+
+\begin{macrodef}
+!path/!|shift x|={<dimension>}
+!path/!|shift y|={<dimension>}
+!path/!|scale x|={<float>}
+!path/!|scale y|={<float>}
+!path/!|slant x|={<float>}
+!path/!|slant y|={<float>}
+\end{macrodef}
+The options \macro{shift x}, \macro{shift y}, \macro{scale x}, \macro{scale y}, \macro{slant x} and \macro{slant y} can be used to only apply a shift or a scale or slant transformation only in the x-direction or only in the y-direction respectively.
 
 \section{Path manipulations}
 

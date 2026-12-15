@@ -553,6 +553,12 @@
     shift                   .code:n          = {
         \draw_transform_shift:n { \hawkdraw_point_parse:n {#1} }
     } ,
+    shift ~ x               .code:n          = {
+        \draw_transform_xshift:n {#1}
+    } ,
+    shift ~ y               .code:n          = {
+        \draw_transform_yshift:n {#1}
+    } ,
     rotate                  .code:n          = {
         \draw_transform_rotate:n {#1}
     } ,
@@ -568,6 +574,12 @@
             \draw_transform_scale:n {#1}
         }
     } ,
+    scale ~ x               .code:n          = {
+        \draw_transform_xscale:n {#1}
+    } ,
+    scale ~ y               .code:n          = {
+        \draw_transform_yscale:n {#1}
+    } ,
     slant                   .code:n          = {
         \int_compare:nNnTF { \clist_count:n {#1} } > { \c_one_int } {
             \draw_transform_xslant:n {
@@ -577,8 +589,15 @@
                 \clist_item:nn {#1} { 2 }
             }
         } {
-            \draw_transform_slant:n {#1}
+            \draw_transform_xslant:n {#1}
+            \draw_transform_yslant:n {#1}
         }
+    } ,
+    slant ~ x               .code:n          = {
+        \draw_transform_xslant:n {#1}
+    } ,
+    slant ~ y               .code:n          = {
+        \draw_transform_yslant:n {#1}
     } ,
 }
 
